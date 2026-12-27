@@ -1386,9 +1386,9 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         // ,-----------------------------------------------------.                                        ,-----------------------------------------------------.
 LT(KC_F4, CLOSE_WIN),  TD(TDQ_ESC), ALT_TAB, MOUSE_HOLD, C(S(KC_V)), QK_BOOT,                              QK_BOOT, C(S(KC_V)), MOUSE_HOLD, ALT_TAB,  TD(TDQ_ESC), LT(KC_F4, CLOSE_WIN),
 // |--------+--------+--------+--------+--------+--------|                                                |--------+--------+--------+--------+--------+--------|
-LT(_AI, MOVE_WIN_TG), XXXXXXX, TG(_FAST), MS_BTN1, TD(TDQ_PASTE), LT(SEL_ALL,KC_SPACE),                    KC_ENT, TD(TDQ_PASTE), MS_BTN1, TG(_FAST), TG(_ALFA), LT(_AI, MOVE_TG),
+LT(_AI, MOVE_WIN_TG), XXXXXXX, TG(_FAST), MS_BTN1, TD(TDQ_PASTE), LT(SEL_ALL,KC_SPACE),                    KC_SLEP, TD(TDQ_PASTE), MS_BTN1, TG(_FAST), TG(_ALFA), LT(_AI, MOVE_TG),
 // |--------+--------+--------+--------+--------+--------|                                                |--------+--------+--------+--------+--------+--------|
-KC_SPACE, LT(CUT,COPY), C(KC_SPACE), MS_BTN2, KC_TAB, CTL_CLICK,                                          CTL_CLICK, KC_TAB, MS_BTN2, C(KC_SPACE), LT(CUT,COPY), LT(_BOOK,KC_ENT),
+KC_SPACE, LT(CUT,COPY), C(KC_SPACE), MS_BTN2, KC_TAB, CTL_CLICK,                                          CTL_CLICK, KC_TAB, MS_BTN2, C(KC_SPACE), LT(CUT,COPY), KC_ENT,
 // |--------+--------+--------+--------+--------+--------|                                                |--------+--------+--------+--------+--------+--------+--------|
                                  LT(_MOVE_WIN, KC_ENT), LT(0,UNDO_WIN), C(KC_S),                            MO(_BOOK), LT(0,UNDO_WIN), LT(_MOVE_WIN,KC_SPACE)
                                 // `---------------------'                                                  `--------------------------'
@@ -1399,7 +1399,7 @@ KC_SPACE, LT(CUT,COPY), C(KC_SPACE), MS_BTN2, KC_TAB, CTL_CLICK,                
     // _MOVE
     [_MOVE] = LAYOUT_split_3x6_3(
 // ,-------------------------------------------------------------------------------------.                          ,-----------------------------------------------------.
- LT(KC_F4, CLOSE_WIN), LSFT_T(KC_ESC), ALT_TAB, MOUSE_HOLD, XXXXXXX, QK_BOOT,                                QK_BOOT, XXXXXXX, XXXXXXX, KC_HOME, LSFT_T(KC_END), XXXXXXX,
+ LT(KC_F4, CLOSE_WIN), LSFT_T(KC_ESC), ALT_TAB, MOUSE_HOLD, XXXXXXX, QK_BOOT,                                QK_BOOT, XXXXXXX, XXXXXXX, KC_HOME, LSFT_T(KC_END), LT(KC_F4, CLOSE_WIN),
 // |--------+--------+--------+--------+--------+----------------------------------------|                          |--------+--------+--------+--------+--------+--------|
 _______, MO(_DEL), KC_DOWN, KC_UP, TD(TDQ_PASTE), LT(SEL_ALL,KC_SPACE),                                              XXXXXXX, XXXXXXX, KC_LEFT, KC_RIGHT, MO(_DEL), LT(_AI, MOVE_TG),
 // |--------+--------+--------+--------+--------+----------------------------------------|                          |--------+--------+--------+--------+--------+--------|
@@ -1534,14 +1534,14 @@ KC_B, KC_G, KC_C, KC_V,KC_TAB, G(KC_D),                                         
 //END
 
 //BEGIN Capa 10 _MOVE_WIN
-   // _MOVE_WIN C(KC_L),
+   // _MOVE_WIN C(KC_L), //§
     [_MOVE_WIN] = LAYOUT_split_3x6_3(
    // ,-----------------------------------------------------.                             ,-----------------------------------------------------.
-   XXXXXXX, C(S(KC_F12)), C(S(KC_F1)), XXXXXXX , XXXXXXX, XXXXXXX,                        XXXXXXX, XXXXXXX, XXXXXXX, C(S(KC_F1)), C(S(KC_F12)), XXXXXXX,
+   XXXXXXX, C(S(KC_Y)), LGUI(KC_DOWN), A(KC_LEFT), XXXXXXX, XXXXXXX,                     XXXXXXX, XXXXXXX, A(KC_LEFT), LGUI(KC_DOWN), C(S(KC_Y)), XXXXXXX,
    // |--------+--------+--------+--------+--------+--------|                             |--------+--------+--------+--------+--------+--------|
-   LGUI(KC_DOWN), A(KC_LEFT), C(S(KC_TAB)), C(KC_TAB), XXXXXXX, XXXXXXX,                  XXXXXXX, XXXXXXX, C(S(KC_TAB)), C(KC_TAB), A(KC_LEFT), LGUI(KC_DOWN),
+   G(C(KC_LEFT)), G(C(KC_RIGHT)), C(S(KC_TAB)), C(KC_TAB), C(S(KC_F1)), XXXXXXX,           XXXXXXX, C(S(KC_F1)), C(S(KC_TAB)), C(KC_TAB), G(C(KC_LEFT)), G(C(KC_RIGHT)),
    // |--------+--------+--------+--------+--------+--------|                             |--------+--------+--------+--------+--------+--------|
-   LGUI(KC_UP), KC_SPACE, G(C(KC_LEFT)), G(C(KC_RIGHT)), XXXXXXX, XXXXXXX,                 XXXXXXX, C(G(KC_D)), G(C(KC_LEFT)), G(C(KC_RIGHT)), KC_ENT, XXXXXXX,
+   XXXXXXX, C(KC_L), G(C(KC_LEFT)), G(C(KC_RIGHT)), XXXXXXX, XXXXXXX,                      XXXXXXX, C(G(KC_D)), G(C(KC_LEFT)), G(C(KC_RIGHT)), C(KC_L), XXXXXXX,
    // |--------+--------+--------+--------+--------+--------|                             |--------+--------+--------+--------+--------+--------+--------|
                                       XXXXXXX , _______,  _______,                         TO(_BASE), XXXXXXX,XXXXXXX
                                      // `------------------------'                         `--------------------------'
