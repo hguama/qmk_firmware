@@ -1650,6 +1650,12 @@ void raw_hid_receive(uint8_t *data, uint8_t length) {
         send_layer_status("CAP_S_SKIP");
     }
 
+        // === CONSULTA DE CAPA: el script de pantalla arranca después del teclado
+        // (al iniciar sesión) y no sabe en qué capa está; pregunta con 'L' y se le contesta ===
+    else if (data[0] == 'L') {
+        send_layer_status_with_at("", layer_state);
+    }
+
         // === VENTANA ACTIVA: Konsole sí/no (utils/dictado_terminal de status_script) ===
     else if (data[0] == 'T') {
         terminal_activa = (data[1] == '1');
